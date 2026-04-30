@@ -1,0 +1,128 @@
+{
+  "name": "formalint-devkit",
+  "displayName": "Formalint DevKit",
+  "description": "Developer utilities for formatting, decoding, validating, and masking integration payloads inside VS Code.",
+  "version": "0.0.1",
+  "publisher": "formalint",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/EnsarKarayel/formalint-devkit-vscode.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Formatters",
+    "Other"
+  ],
+  "keywords": [
+    "json",
+    "xml",
+    "sql",
+    "jwt",
+    "base64",
+    "erp",
+    "formatter",
+    "validator"
+  ],
+  "activationEvents": [
+    "onCommand:formalint.formatJson",
+    "onCommand:formalint.minifyJson",
+    "onCommand:formalint.decodeJwt",
+    "onCommand:formalint.formatSql",
+    "onCommand:formalint.formatXml",
+    "onCommand:formalint.maskSecrets"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "formalint.formatJson",
+        "title": "Format JSON",
+        "category": "Formalint"
+      },
+      {
+        "command": "formalint.minifyJson",
+        "title": "Minify JSON",
+        "category": "Formalint"
+      },
+      {
+        "command": "formalint.decodeJwt",
+        "title": "Decode JWT",
+        "category": "Formalint"
+      },
+      {
+        "command": "formalint.formatSql",
+        "title": "Format SQL",
+        "category": "Formalint"
+      },
+      {
+        "command": "formalint.formatXml",
+        "title": "Format XML",
+        "category": "Formalint"
+      },
+      {
+        "command": "formalint.maskSecrets",
+        "title": "Mask Secrets",
+        "category": "Formalint"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "formalint.formatJson",
+          "group": "formalint@1"
+        },
+        {
+          "command": "formalint.minifyJson",
+          "group": "formalint@2"
+        },
+        {
+          "command": "formalint.decodeJwt",
+          "group": "formalint@3"
+        },
+        {
+          "command": "formalint.formatSql",
+          "group": "formalint@4"
+        },
+        {
+          "command": "formalint.formatXml",
+          "group": "formalint@5"
+        },
+        {
+          "command": "formalint.maskSecrets",
+          "group": "formalint@6"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "formalint.formatJson"
+        },
+        {
+          "command": "formalint.minifyJson"
+        },
+        {
+          "command": "formalint.decodeJwt"
+        },
+        {
+          "command": "formalint.formatSql"
+        },
+        {
+          "command": "formalint.formatXml"
+        },
+        {
+          "command": "formalint.maskSecrets"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "lint:syntax": "node --check src/extension.js && node --check src/core/json.js && node --check src/core/jwt.js && node --check src/core/sql.js && node --check src/core/xml.js && node --check src/core/secrets.js",
+    "package": "npx @vscode/vsce package",
+    "publish": "npx @vscode/vsce publish"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.2.1"
+  }
+}
